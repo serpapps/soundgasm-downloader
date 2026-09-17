@@ -1,0 +1,80 @@
+{
+  "manifest_version": 3,
+  "name": "Downloader for Soundgasm",
+  "version": "4.0.8",
+  "description": "Download Soundgasm audio and save sound descriptions or profile text.",
+  "permissions": [
+    "downloads",
+    "activeTab",
+    "storage",
+    "tabs",
+    "scripting",
+    "offscreen",
+    "cookies",
+    "declarativeNetRequestWithHostAccess"
+  ],
+  "host_permissions": [
+    "https://auth.serp.co/*",
+    "https://soundgasm.net/*",
+    "https://*.soundgasm.net/*",
+    "https://media.soundgasm.net/*",
+    "https://api.gumroad.com/*",
+    "https://*.cloudfront.net/*",
+    "https://unpkg.com/*"
+  ],
+  "background": {
+    "service_worker": "serp-bundles/background-service-worker.graph.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://soundgasm.net/*",
+        "https://*.soundgasm.net/*"
+      ],
+      "css": [
+        "styles/overlay-buttons.css"
+      ],
+      "js": [
+        "serp-bundles/content-1.graph.js"
+      ],
+      "all_frames": false,
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "Downloader for Soundgasm",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "offscreen-faststream.html",
+        "offscreen-faststream-legacy.js",
+        "indexed-db.js",
+        "download-manager/integration-helper.js",
+        "download-manager/download-manager.js",
+        "download-manager/download-manager-config.js",
+        "download-manager/download-manager-state.js",
+        "download-manager/download-manager-ui.js"
+      ],
+      "matches": [
+        "https://soundgasm.net/*",
+        "https://*.soundgasm.net/*"
+      ]
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self';"
+  }
+}
